@@ -219,7 +219,7 @@ fn branches(c: Ctx, data: *const ui.Repo.Branches) !void {
     try c.w.writeAll("</ul></section>");
 }
 
-// the danger zone deleting a repo, fork or account, posting under its delete page's url
+// the danger zone deleting a repo, fork or account, posting to its delete page's url
 pub fn deleteForm(c: Ctx, target: ui.Delete.Target, page_url: []const u8) !void {
     const saved = if (c.feedback(.delete)) |value| if (value.target == std.meta.activeTag(target)) value else null else null;
     const noun, const lead, const what, const after: []const u8 = switch (target) {
@@ -230,7 +230,7 @@ pub fn deleteForm(c: Ctx, target: ui.Delete.Target, page_url: []const u8) !void 
     const confirm_text = target.confirmText();
     try c.w.print(
         \\<section aria-labelledby="delete-heading" class="danger"><h2 id="delete-heading" class="danger-title">Delete {s}</h2><div class="mt-3 text-sm muted"><p>This permanently deletes {s}<strong class="strong">{f}</strong>{s}</p><p class="mt-2">{s}</p></div>
-        \\<form aria-label="Delete {s}" class="form mt-6 narrow" method="post" action="{f}/delete">
+        \\<form aria-label="Delete {s}" class="form mt-6 narrow" method="post" action="{f}">
     , .{ noun, lead, esc(confirm_text), what, after, noun, esc(page_url) });
     if (saved) |value| try html.formError(c, switch (value.failure) {
         .wrong_confirm => "The name you typed doesn't match.",

@@ -3,8 +3,8 @@
     .version = "0.0.0",
     .dependencies = .{
         .haxy = .{
-            .url = "git+https://github.com/xit-vcs/haxy#0122d37ca6d35d9a75c58616d41b25e964722e31",
-            .hash = "haxy-0.0.0-cS86FkwlPABblJ0BgAHYNKXXQaYclK-LaDgbUmIRWDlr",
+            .url = "git+https://github.com/xit-vcs/haxy#849457625ecaf57bfc4d0ef16db30325585f9cbe",
+            .hash = "haxy-0.0.0-cS86FvcbPQDYSqxvWZHifTD_gZp4HlF47HjgkP5znGvH",
         },
     },
     .paths = .{
